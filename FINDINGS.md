@@ -275,3 +275,33 @@ Route 3 embedding gate PoC（`embedding_gate/`）：
 ### 重量版 flag（沿用，未變動）
 
 Karen 未來要跑，觸發條件見 Vault plan「未來（重量版觸發前提 checklist）」段——golden-set 填完 / preference pair ≥5K / Tier-A corpus 到 dozens scale 等，本輪皆未滿足。
+
+## §B8 語氣指紋辨識層優化 — Stage 0+1 執行（2026-10-18）
+
+依 Vault `43-Plan-語氣指紋-辨識層優化可執行計劃_2026-10-18.md`（研究底 §B 之外的 `notes/2026-10-18-stylometry-...md`）。只動偵測端，絕不回灌生成 prompt。
+
+> ### ⚠️ 本節重大更正（執行中發現）
+> 執行到一半，Iven 指出 personal-wiki 的 `sources/` 才是原始語料庫、且 ingest pipeline **早已標註語料分級**
+> （`AGENTS.md §語料分級`：Tier A＝Iven 純手寫＝文筆 DNA 基準）。兩個結果因此翻盤：
+> 1. **Stage 0 不是「0 語料」**：純 Iven Tier A 存在——**SCM 著作《供應鏈管理的第一本書》(2002)** .doc Author=Iven、~84k 字，轉錄於 `sources/books/scm-book/`；另有魔幣金服/PPspa 等 iven-ventures Tier A（待指認）。
+> 2. **Stage 1「無分離」根因是用錯語料**（當時無 Tier A 錨、被迫用 Tier B 忘機）。`wiki/soul/表達dna-文筆基準.md` 用 SCM Tier A **已算出文筆指紋**（確定性 1.61/猶疑 1.47 千字、轉折、類比密度）+ Iven 證言的 2002→現代演化，早於且優於本輪。
+> 下方 Stage 0/1 原始記錄保留，但結論以本更正為準。
+
+### Stage 0 — 語料盤點（`corpus_audit/`）
+- 工具 `build_manifest.py`（執行時讀 personal-wiki，不複製原稿）→ `corpus_manifest.{md,json}`。
+- 判準是 **provenance 欄、非字數**。結果：去重後列出 66 篇（<100 字碎頁另彙總），**純 Iven ≥3000 字 prose = 0**。
+  - 忘機九卷/白皮書/品牌哲學全文：篇幅夠（品牌哲學全文 13k 字）但全標 `文筆…Iven 執筆·AI 協作 L2`，非純 Iven 文筆。（卷六/卷八被全文包含，Stage 1 已去重）
+  - 純 Iven 僅本 repo `tier_a_corpus`（盲測 rationale/訪談 ~900+650 字），是 meta 文本、量太小。
+- **Stage 0 gate：不通過。** → 依計劃「供不出就縮設計並明記限制」。
+- **縮設計分支（重要）**：QB 工作區日期 2022-04，**早於 ChatGPT（2022-11）** → 是「AI-free Iven 文本」最強候選。候選 prose（≥300 字）池化：QB-spec 12 篇 9225 字、QB-gtm 5 篇 2822 字（共 ~12k）。但為團隊 Notion（含他人頁面），**逐頁作者須 Iven 確認**。若確認，可用池化詞袋跑縮版 Stage 2（不需單篇 ≥3000 字）。故 Stage 2「非不可能」，而是**卡在 Iven 確認 QB 作者歸屬 or 另供新語料**。
+
+### Stage 1 — C-LIWC 可解釋特徵（`liwc_features/`，不依賴 Stage 0 gate）
+- 詞表 `cogproc_lexicon_zh_v0.1.json`：**自建、非 C-LIWC**（授權詞典未取得，不冒用條目；僅借 LIWC2007 類別名）。v0→v0.1 移除 `其實`/`說穿了`（兩者亦為 style_pack `connective_overuse` slop 標記，留著會讓 reasoning_score 變成量 slop 密度=循環）。
+- `liwc_features.py`：jieba 斷詞 + 封閉類線索詞計數（計數本身=鐵律③ distortion）→ reasoning_score、tentativeness。純 Python AUROC。
+- 結果 **未分離／不可判讀**：v0.1 AUROC(Iven來源 vs 純AI) reasoning=0.39、tentativeness=0.398（皆無分離）。v0（含 slop 詞）為 0.21/0.386 —— 去兩詞後 slop reasoning μ 5.38→2.60，證實 v0 的 reasoning_score 有部分在量 slop 密度。
+- ⚠️ **不過度解讀**：正例 28 篇裡 26 篇是道家哲學 **AI-協作**長文、對照是 AI 商業短貼文，話題/文類/長度/作者純度同時不同（同 B3.5 混淆）。**沒有純 Iven prose 錨，這組數字不具判準地位**；頂多提示「淺層詞頻 ≠ 篇章推理結構」，但不足以當結論。
+- **Stage 1 gate：未過（未分離＋語料混淆），不硬調。** 依計劃「gate 過才對接」→ **未**在 `style_pack.json` 新增任何維度，`short_assertive`/`redefinition` 亦未動（改 rubric 須 Iven 確認方向）。
+
+### Stage 2/3 — 未啟動（gate + 依賴）
+- Stage 0 gate 未過；Rscript/`stylo::imposters` 未安裝；需新產 AI 模仿稿 + 繁中 impostor 語料。
+- LLM 生成管道可用（ANTHROPIC/RDSEC gateway 已設）。真正缺的是**純 Iven 語料來源**（QB 作者確認 or 新供稿），待 Karen/Iven 決策。

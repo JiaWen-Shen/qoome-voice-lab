@@ -1,0 +1,667 @@
+{
+  "meta": {
+    "stage": "0 — 語料盤點",
+    "generated": "2026-10-18",
+    "note": "provenance 欄為 gate 判準。純 Iven 文筆錨＝Iven personal-wiki 標的 Tier A（SCM 著作/手寫筆記）；忘機等提案為 Tier B（AI 協作）文筆訊號弱化、不算純 Iven 錨。依 personal-wiki AGENTS.md §語料分級。",
+    "tier_a_note": "SCM 以外的 Tier A（魔幣金服/PPspa/綠世界 等 iven-ventures，pptx 作者=Iven）未逐篇納入本工具（避免對 1187 個 Notion 匯出檔 heuristic 分類），改以 Iven 既有 wiki 標註為準、列為候選待 Karen/Iven 指認。",
+    "gate_question": "≥2 話題 × 每話題數篇 × 每篇 ≥3000 字 的真 Iven prose？",
+    "gate_pass": false,
+    "real_iven_prose_samples": 3,
+    "real_iven_prose_topics": [
+      "SCM著作-2002"
+    ],
+    "reduced_design_qb_pool": {
+      "QB-spec-2022": {
+        "count": 12,
+        "chars": 9225
+      },
+      "QB-gtm-2022": {
+        "count": 5,
+        "chars": 2822
+      }
+    }
+  },
+  "rows": [
+    {
+      "topic": "SCM著作-2002",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/books/scm-book/00-front-toc.md",
+      "hash": "cdb72214ade7",
+      "genre": "spec",
+      "provenance": "pure-Iven-TierA(Iven標註)",
+      "cjk_chars": 1094,
+      "dup": false
+    },
+    {
+      "topic": "SCM著作-2002",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/books/scm-book/01-concepts.md",
+      "hash": "40452c8291ef",
+      "genre": "prose",
+      "provenance": "pure-Iven-TierA(Iven標註)",
+      "cjk_chars": 60621,
+      "dup": false
+    },
+    {
+      "topic": "SCM著作-2002",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/books/scm-book/02-practice.md",
+      "hash": "dbb9323d7824",
+      "genre": "prose",
+      "provenance": "pure-Iven-TierA(Iven標註)",
+      "cjk_chars": 15855,
+      "dup": false
+    },
+    {
+      "topic": "SCM著作-2002",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/books/scm-book/03-industry-cases.md",
+      "hash": "ee258fa5e679",
+      "genre": "prose",
+      "provenance": "pure-Iven-TierA(Iven標註)",
+      "cjk_chars": 6564,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/omo-遊戲數值與schema-v2.md",
+      "hash": "cb45f841b785",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1321,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/omo白皮書-v3-敘事完整版.md",
+      "hash": "c022ecf2a8f9",
+      "genre": "list/table",
+      "provenance": "AI-協作",
+      "cjk_chars": 6790,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/omo白皮書-v3-精簡版.md",
+      "hash": "5c0eccf194f7",
+      "genre": "list/table",
+      "provenance": "AI-協作",
+      "cjk_chars": 940,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷一-陰陽應象.md",
+      "hash": "677b012f1c8f",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1322,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷七-善假於物.md",
+      "hash": "d6ee84c83916",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1170,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷三-各適其性.md",
+      "hash": "6bae0e00847c",
+      "genre": "list/table",
+      "provenance": "AI-協作",
+      "cjk_chars": 1589,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷九-數之極.md",
+      "hash": "39b7cdb22079",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1185,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷二-歸0尋真.md",
+      "hash": "839f982f1504",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1215,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷五-必有鄰.md",
+      "hash": "d284e4f5c380",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1301,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷八-以機忘機.md",
+      "hash": "61fd66657fea",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1635,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷六-財散民聚.md",
+      "hash": "447530de7653",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 2482,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/卷四-生而不有.md",
+      "hash": "1e17e6800341",
+      "genre": "spec",
+      "provenance": "AI-協作",
+      "cjk_chars": 1366,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/品牌哲學系統-全文.md",
+      "hash": "3851d76be1e8",
+      "genre": "prose",
+      "provenance": "AI-協作",
+      "cjk_chars": 13362,
+      "dup": false
+    },
+    {
+      "topic": "忘機",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/忘機-未來/設計佇列-制度面.md",
+      "hash": "4cde3be96ccd",
+      "genre": "list/table",
+      "provenance": "unknown",
+      "cjk_chars": 1669,
+      "dup": false
+    },
+    {
+      "topic": "農業金融",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/農業一產金融平台/sow-農業一產金融平台-v1.md",
+      "hash": "e46f2c2e2d44",
+      "genre": "list/table",
+      "provenance": "AI-協作",
+      "cjk_chars": 2021,
+      "dup": false
+    },
+    {
+      "topic": "農業金融",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/農業一產金融平台/募資團隊對接/建議生圖清單.md",
+      "hash": "d51f0f366b7d",
+      "genre": "prose",
+      "provenance": "unknown",
+      "cjk_chars": 114,
+      "dup": false
+    },
+    {
+      "topic": "農業金融",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/works/農業一產金融平台/商業模式規劃案-v0.1.md",
+      "hash": "cf5f2190936e",
+      "genre": "list/table",
+      "provenance": "unknown",
+      "cjk_chars": 4160,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/QB平台功能需求.md",
+      "hash": "b304d62ba354",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 413,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/KOC團購主漲粉手法大揭露.md",
+      "hash": "5fa9ddcc8b50",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 324,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/QB 通路 商品配對/八方雲集加盟店.md",
+      "hash": "f9254b6cdf78",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 108,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/QB 通路 商品配對/寵物美容店.md",
+      "hash": "1a46d56f894b",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 165,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/QB 通路 商品配對/連鎖檳榔攤.md",
+      "hash": "42dd21d7fdf2",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 218,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/QB 通路 商品配對/遊覽車.md",
+      "hash": "daa3bce86814",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 663,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/Quarterback tw Prototype.md",
+      "hash": "03f552aa7960",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 335,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/法律文件.md",
+      "hash": "08c0856e124e",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 1060,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/職務/斜槓展業/品項經理 Product Channel Fit.md",
+      "hash": "839dea6d21ce",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 132,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購/職務.md",
+      "hash": "3e665a6b5cfc",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 117,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Qdo be 客多倍團購.md",
+      "hash": "cdb84885f0d5",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 554,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Quarterback tw Spec/SRM 需求規格(mvp).md",
+      "hash": "c96c87bbbead",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 538,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/Quarterback tw Spec.md",
+      "hash": "fc1549c5308e",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 1399,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/團購主和他們的產地.md",
+      "hash": "6e18045c64a4",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 643,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/團隊任務/會議記錄/2022-04-10團隊會議.md",
+      "hash": "b71d4fb1a85e",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 673,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/批利團購、快買開店.md",
+      "hash": "ad5257ace6ac",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 618,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/操作文件 Internal/QB 作業 SOP.md",
+      "hash": "864f61f140f8",
+      "genre": "SOP",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 358,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/操作文件 Internal/操作人員指南 (Tangram).md",
+      "hash": "fb6f3787ebb0",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 831,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/操作文件 Internal.md",
+      "hash": "d5c401b181ce",
+      "genre": "SOP",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 753,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/數位商化 OmO 白皮書.md",
+      "hash": "565e920bab87",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 1130,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/數位商化 協作體系/商化行業的概況.md",
+      "hash": "e67f2621e094",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 141,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/數位商化 協作體系.md",
+      "hash": "52206ccaa9a5",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 654,
+      "dup": false
+    },
+    {
+      "topic": "QB-spec-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-spec/General/07ca79ddb1c84da2a66ae1bc4e6493f4/文章與資訊.md",
+      "hash": "ebc2586b9a0c",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 1307,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/Dr Paul 大健康/數位分店 毛利貢獻預期 $1000 店 月.md",
+      "hash": "67f76df743c6",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 140,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/Dr Paul 大健康.md",
+      "hash": "10cfbe021add",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 192,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/KOL KOC直播實境秀/可購物的直播.md",
+      "hash": "92b2ef1fa0b5",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 443,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/KOL KOC直播實境秀 (1).md",
+      "hash": "efb90a0eabe1",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 328,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/KOL KOC直播實境秀.md",
+      "hash": "e1827c9f5c4c",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 328,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/嗨吧 Cura 直播電商活動.md",
+      "hash": "852ef8e76470",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 380,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/大逸小閃店基金池.md",
+      "hash": "92c0a30d1d78",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 444,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/推客幫.md",
+      "hash": "576c07835e61",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 316,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/General/b4623eba94594ec2a75f44b8a92624e3/豐盛滋潤基金池.md",
+      "hash": "e0773284c395",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 613,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/OmO 成長引擎.md",
+      "hash": "32fae952f118",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 281,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/QB 平台.md",
+      "hash": "615b7bfff114",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 838,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/QB 操作 SOP.md",
+      "hash": "f7c6b1982f4c",
+      "genre": "SOP",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 119,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/TWKR APP 推客買手倉 - 廠商專區/推客活動檔期策劃概述.md",
+      "hash": "893e3061dd79",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 711,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/TWKR APP 推客買手倉 - 廠商專區.md",
+      "hash": "f7e87c210ef1",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 342,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/UniC優你客 - 熟客系統.md",
+      "hash": "98ff6cce31c8",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 1423,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/qbShop 快買開店.md",
+      "hash": "1a85cd6e80e8",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 348,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/qdo be 行銷資源.md",
+      "hash": "b153a2ba17b0",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 218,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/中華大雄.md",
+      "hash": "013a0548ff14",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 263,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/傳統街邊店.md",
+      "hash": "a5a32d9d87a3",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 162,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/大逸國際.md",
+      "hash": "6876cd667c27",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 304,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/推客APP/美安 LINE 購物群組參考素材.md",
+      "hash": "63360c0ea3ff",
+      "genre": "prose",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 310,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/推客APP.md",
+      "hash": "7f2375a1c3a6",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 345,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/QB goto market/a0da0110a1fc4ed29378da3aa2946e76/無標題.md",
+      "hash": "68b084117b3b",
+      "genre": "spec",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 376,
+      "dup": false
+    },
+    {
+      "topic": "QB-gtm-2022",
+      "path": "~/Jottacloud/vibe/qoome/personal-wiki/sources/notion/qb-gtm/私人和共用/大雄新零售事業部計畫備忘錄.md",
+      "hash": "696b70305792",
+      "genre": "list/table",
+      "provenance": "2022-pre-AI候選(待Iven確認)",
+      "cjk_chars": 530,
+      "dup": false
+    },
+    {
+      "topic": "rationale(本repo)",
+      "path": "~/Jottacloud/vibe/qoome/qoome-iven-voice-spike/training_data/tier_a_corpus/iven_rationales_v1-v3.md",
+      "hash": "39f454dfb5d4",
+      "genre": "prose",
+      "provenance": "pure-Iven",
+      "cjk_chars": 909,
+      "dup": false
+    },
+    {
+      "topic": "rationale(本repo)",
+      "path": "~/Jottacloud/vibe/qoome/qoome-iven-voice-spike/training_data/tier_a_corpus/iven_v0_interviews.md",
+      "hash": "2ad9a3882c7c",
+      "genre": "list/table",
+      "provenance": "pure-Iven",
+      "cjk_chars": 650,
+      "dup": false
+    }
+  ],
+  "tiny_rows_summary": {
+    "QB-spec-2022": {
+      "count": 44,
+      "chars": 668
+    },
+    "QB-gtm-2022": {
+      "count": 39,
+      "chars": 583
+    }
+  },
+  "dropped_as_dup_count": 16
+}

@@ -1,0 +1,884 @@
+{
+  "meta": {
+    "stage": "1 — C-LIWC 可解釋特徵 baseline",
+    "generated": "2026-10-18",
+    "lexicon": "cogproc_lexicon_zh_v0.1（自建，非 C-LIWC；已移除與 slop 重疊的 其實/說穿了）",
+    "features": {
+      "reasoning_score": "(cause+insight) 命中率 / 1000 token",
+      "tentativeness": "(tentative+0.5)/(certainty+0.5)"
+    },
+    "distortion": "只數封閉類認知線索詞、忽略內容詞 = 鐵律③ 的 distortion",
+    "confound_warning": "各組話題/文類/長度不同，分離未必是風格訊號（同 B3.5 陷阱）；此為偵測端輔助特徵 baseline，非風格判準。",
+    "chunk_target_chars": 800
+  },
+  "auroc_iven_vs_ai": {
+    "note": "正=Iven來源(pure+AI協作)，負=純AI(naive+slop)。0.5=隨機。",
+    "reasoning_score": 0.39,
+    "tentativeness": 0.398,
+    "n_iven": 28,
+    "n_ai": 15
+  },
+  "group_distributions": {
+    "pure-Iven": {
+      "reasoning": {
+        "n": 2,
+        "mean": 8.14,
+        "median": 8.14,
+        "min": 6.9,
+        "max": 9.38
+      },
+      "tentativeness": {
+        "n": 2,
+        "mean": 0.666,
+        "median": 0.666,
+        "min": 0.333,
+        "max": 1.0
+      }
+    },
+    "iven-AI協作": {
+      "reasoning": {
+        "n": 26,
+        "mean": 4.341,
+        "median": 4.245,
+        "min": 0.0,
+        "max": 11.06
+      },
+      "tentativeness": {
+        "n": 26,
+        "mean": 0.72,
+        "median": 0.267,
+        "min": 0.091,
+        "max": 3.0
+      }
+    },
+    "ai-naive": {
+      "reasoning": {
+        "n": 10,
+        "mean": 9.119,
+        "median": 10.37,
+        "min": 0.0,
+        "max": 15.84
+      },
+      "tentativeness": {
+        "n": 10,
+        "mean": 1.102,
+        "median": 0.715,
+        "min": 0.111,
+        "max": 3.0
+      }
+    },
+    "ai-real-attempt": {
+      "reasoning": {
+        "n": 10,
+        "mean": 6.73,
+        "median": 6.465,
+        "min": 2.87,
+        "max": 12.89
+      },
+      "tentativeness": {
+        "n": 10,
+        "mean": 0.422,
+        "median": 0.303,
+        "min": 0.143,
+        "max": 1.0
+      }
+    },
+    "slop": {
+      "reasoning": {
+        "n": 5,
+        "mean": 2.598,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 12.99
+      },
+      "tentativeness": {
+        "n": 5,
+        "mean": 0.6,
+        "median": 0.333,
+        "min": 0.333,
+        "max": 1.0
+      }
+    }
+  },
+  "per_group": {
+    "pure-Iven": {
+      "samples": [
+        {
+          "src": "iven_rationales_v1-v3.md",
+          "tokens": 1015,
+          "cjk": 909,
+          "counts": {
+            "cause": 0,
+            "insight": 7,
+            "tentative": 2,
+            "certainty": 2
+          },
+          "reasoning_score": 6.9,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "iven_v0_interviews.md",
+          "tokens": 640,
+          "cjk": 650,
+          "counts": {
+            "cause": 3,
+            "insight": 3,
+            "tentative": 1,
+            "certainty": 4
+          },
+          "reasoning_score": 9.38,
+          "tentativeness": 0.333
+        }
+      ],
+      "reasoning_dist": {
+        "n": 2,
+        "mean": 8.14,
+        "median": 8.14,
+        "min": 6.9,
+        "max": 9.38
+      },
+      "tentativeness_dist": {
+        "n": 2,
+        "mean": 0.666,
+        "median": 0.666,
+        "min": 0.333,
+        "max": 1.0
+      }
+    },
+    "iven-AI協作": {
+      "samples": [
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 696,
+          "cjk": 804,
+          "counts": {
+            "cause": 2,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 1
+          },
+          "reasoning_score": 4.31,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 759,
+          "cjk": 850,
+          "counts": {
+            "cause": 3,
+            "insight": 2,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 6.59,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 719,
+          "cjk": 860,
+          "counts": {
+            "cause": 1,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 5
+          },
+          "reasoning_score": 2.78,
+          "tentativeness": 0.091
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 718,
+          "cjk": 802,
+          "counts": {
+            "cause": 3,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 4.18,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 741,
+          "cjk": 817,
+          "counts": {
+            "cause": 1,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 2.7,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 661,
+          "cjk": 801,
+          "counts": {
+            "cause": 0,
+            "insight": 2,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 3.03,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 706,
+          "cjk": 830,
+          "counts": {
+            "cause": 1,
+            "insight": 1,
+            "tentative": 2,
+            "certainty": 3
+          },
+          "reasoning_score": 2.83,
+          "tentativeness": 0.714
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 662,
+          "cjk": 805,
+          "counts": {
+            "cause": 0,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 1.51,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 758,
+          "cjk": 854,
+          "counts": {
+            "cause": 2,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 3.96,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 951,
+          "cjk": 1030,
+          "counts": {
+            "cause": 1,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 0
+          },
+          "reasoning_score": 2.1,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 678,
+          "cjk": 849,
+          "counts": {
+            "cause": 1,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 4
+          },
+          "reasoning_score": 1.47,
+          "tentativeness": 0.111
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 751,
+          "cjk": 832,
+          "counts": {
+            "cause": 1,
+            "insight": 2,
+            "tentative": 2,
+            "certainty": 1
+          },
+          "reasoning_score": 3.99,
+          "tentativeness": 1.667
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 699,
+          "cjk": 834,
+          "counts": {
+            "cause": 3,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 1
+          },
+          "reasoning_score": 5.72,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 710,
+          "cjk": 838,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 1,
+            "certainty": 0
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 3.0
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 760,
+          "cjk": 823,
+          "counts": {
+            "cause": 2,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 3
+          },
+          "reasoning_score": 2.63,
+          "tentativeness": 0.143
+        },
+        {
+          "src": "品牌哲學系統-全文.md",
+          "tokens": 633,
+          "cjk": 733,
+          "counts": {
+            "cause": 5,
+            "insight": 2,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 11.06,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 692,
+          "cjk": 800,
+          "counts": {
+            "cause": 1,
+            "insight": 3,
+            "tentative": 1,
+            "certainty": 0
+          },
+          "reasoning_score": 5.78,
+          "tentativeness": 3.0
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 677,
+          "cjk": 809,
+          "counts": {
+            "cause": 5,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 3
+          },
+          "reasoning_score": 8.86,
+          "tentativeness": 0.143
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 733,
+          "cjk": 868,
+          "counts": {
+            "cause": 2,
+            "insight": 4,
+            "tentative": 2,
+            "certainty": 3
+          },
+          "reasoning_score": 8.19,
+          "tentativeness": 0.714
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 800,
+          "cjk": 852,
+          "counts": {
+            "cause": 3,
+            "insight": 2,
+            "tentative": 2,
+            "certainty": 2
+          },
+          "reasoning_score": 6.25,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 831,
+          "cjk": 831,
+          "counts": {
+            "cause": 3,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 4.81,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 873,
+          "cjk": 862,
+          "counts": {
+            "cause": 3,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 4.58,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 758,
+          "cjk": 805,
+          "counts": {
+            "cause": 5,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 0
+          },
+          "reasoning_score": 6.6,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "omo白皮書-v3-敘事完整版.md",
+          "tokens": 1004,
+          "cjk": 963,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 1,
+            "certainty": 1
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "卷一-陰陽應象.md",
+          "tokens": 683,
+          "cjk": 800,
+          "counts": {
+            "cause": 2,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 1
+          },
+          "reasoning_score": 4.39,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "卷一-陰陽應象.md",
+          "tokens": 441,
+          "cjk": 522,
+          "counts": {
+            "cause": 2,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 4.54,
+          "tentativeness": 0.2
+        }
+      ],
+      "reasoning_dist": {
+        "n": 26,
+        "mean": 4.341,
+        "median": 4.245,
+        "min": 0.0,
+        "max": 11.06
+      },
+      "tentativeness_dist": {
+        "n": 26,
+        "mean": 0.72,
+        "median": 0.267,
+        "min": 0.091,
+        "max": 3.0
+      }
+    },
+    "ai-naive": {
+      "samples": [
+        {
+          "src": "p1/naive_prof",
+          "tokens": 458,
+          "cjk": 518,
+          "counts": {
+            "cause": 6,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 3
+          },
+          "reasoning_score": 13.1,
+          "tentativeness": 0.143
+        },
+        {
+          "src": "p2/naive_prof",
+          "tokens": 406,
+          "cjk": 510,
+          "counts": {
+            "cause": 2,
+            "insight": 3,
+            "tentative": 1,
+            "certainty": 0
+          },
+          "reasoning_score": 12.32,
+          "tentativeness": 3.0
+        },
+        {
+          "src": "p3/naive_prof",
+          "tokens": 424,
+          "cjk": 504,
+          "counts": {
+            "cause": 4,
+            "insight": 0,
+            "tentative": 1,
+            "certainty": 1
+          },
+          "reasoning_score": 9.43,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "p1_v2/naive_prof",
+          "tokens": 422,
+          "cjk": 517,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 1,
+            "certainty": 0
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 3.0
+        },
+        {
+          "src": "p2_v2/naive_prof",
+          "tokens": 442,
+          "cjk": 527,
+          "counts": {
+            "cause": 1,
+            "insight": 4,
+            "tentative": 0,
+            "certainty": 4
+          },
+          "reasoning_score": 11.31,
+          "tentativeness": 0.111
+        },
+        {
+          "src": "p3_v2/naive_prof",
+          "tokens": 496,
+          "cjk": 637,
+          "counts": {
+            "cause": 2,
+            "insight": 0,
+            "tentative": 2,
+            "certainty": 1
+          },
+          "reasoning_score": 4.03,
+          "tentativeness": 1.667
+        },
+        {
+          "src": "p1_v3/naive_prof",
+          "tokens": 512,
+          "cjk": 625,
+          "counts": {
+            "cause": 2,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 4
+          },
+          "reasoning_score": 5.86,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "p2_v3/naive_prof",
+          "tokens": 433,
+          "cjk": 518,
+          "counts": {
+            "cause": 2,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 3
+          },
+          "reasoning_score": 6.93,
+          "tentativeness": 0.429
+        },
+        {
+          "src": "p3_v3/naive_prof",
+          "tokens": 505,
+          "cjk": 650,
+          "counts": {
+            "cause": 5,
+            "insight": 3,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 15.84,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "p4_v3/naive_prof",
+          "tokens": 485,
+          "cjk": 606,
+          "counts": {
+            "cause": 0,
+            "insight": 6,
+            "tentative": 0,
+            "certainty": 0
+          },
+          "reasoning_score": 12.37,
+          "tentativeness": 1.0
+        }
+      ],
+      "reasoning_dist": {
+        "n": 10,
+        "mean": 9.119,
+        "median": 10.37,
+        "min": 0.0,
+        "max": 15.84
+      },
+      "tentativeness_dist": {
+        "n": 10,
+        "mean": 1.102,
+        "median": 0.715,
+        "min": 0.111,
+        "max": 3.0
+      }
+    },
+    "ai-real-attempt": {
+      "samples": [
+        {
+          "src": "p1/real",
+          "tokens": 273,
+          "cjk": 346,
+          "counts": {
+            "cause": 0,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 2
+          },
+          "reasoning_score": 3.66,
+          "tentativeness": 0.6
+        },
+        {
+          "src": "p2/real",
+          "tokens": 279,
+          "cjk": 329,
+          "counts": {
+            "cause": 0,
+            "insight": 2,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 7.17,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "p3/real",
+          "tokens": 316,
+          "cjk": 356,
+          "counts": {
+            "cause": 1,
+            "insight": 2,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 9.49,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "p1_v2/real",
+          "tokens": 357,
+          "cjk": 425,
+          "counts": {
+            "cause": 2,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 3
+          },
+          "reasoning_score": 8.4,
+          "tentativeness": 0.143
+        },
+        {
+          "src": "p2_v2/real",
+          "tokens": 347,
+          "cjk": 453,
+          "counts": {
+            "cause": 0,
+            "insight": 2,
+            "tentative": 0,
+            "certainty": 2
+          },
+          "reasoning_score": 5.76,
+          "tentativeness": 0.2
+        },
+        {
+          "src": "p3_v2/real",
+          "tokens": 349,
+          "cjk": 451,
+          "counts": {
+            "cause": 0,
+            "insight": 1,
+            "tentative": 1,
+            "certainty": 5
+          },
+          "reasoning_score": 2.87,
+          "tentativeness": 0.273
+        },
+        {
+          "src": "p1_v3/real",
+          "tokens": 316,
+          "cjk": 407,
+          "counts": {
+            "cause": 1,
+            "insight": 2,
+            "tentative": 1,
+            "certainty": 1
+          },
+          "reasoning_score": 9.49,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "p2_v3/real",
+          "tokens": 267,
+          "cjk": 352,
+          "counts": {
+            "cause": 0,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 3.75,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "p3_v3/real",
+          "tokens": 262,
+          "cjk": 338,
+          "counts": {
+            "cause": 1,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 0
+          },
+          "reasoning_score": 3.82,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "p4_v3/real",
+          "tokens": 388,
+          "cjk": 467,
+          "counts": {
+            "cause": 1,
+            "insight": 4,
+            "tentative": 0,
+            "certainty": 3
+          },
+          "reasoning_score": 12.89,
+          "tentativeness": 0.143
+        }
+      ],
+      "reasoning_dist": {
+        "n": 10,
+        "mean": 6.73,
+        "median": 6.465,
+        "min": 2.87,
+        "max": 12.89
+      },
+      "tentativeness_dist": {
+        "n": 10,
+        "mean": 0.422,
+        "median": 0.303,
+        "min": 0.143,
+        "max": 1.0
+      }
+    },
+    "slop": {
+      "samples": [
+        {
+          "src": "s1",
+          "tokens": 106,
+          "cjk": 121,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 0
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "s2",
+          "tokens": 77,
+          "cjk": 96,
+          "counts": {
+            "cause": 0,
+            "insight": 1,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 12.99,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "s3",
+          "tokens": 72,
+          "cjk": 92,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 0.333
+        },
+        {
+          "src": "s4",
+          "tokens": 43,
+          "cjk": 64,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 0
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 1.0
+        },
+        {
+          "src": "s5",
+          "tokens": 43,
+          "cjk": 62,
+          "counts": {
+            "cause": 0,
+            "insight": 0,
+            "tentative": 0,
+            "certainty": 1
+          },
+          "reasoning_score": 0.0,
+          "tentativeness": 0.333
+        }
+      ],
+      "reasoning_dist": {
+        "n": 5,
+        "mean": 2.598,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 12.99
+      },
+      "tentativeness_dist": {
+        "n": 5,
+        "mean": 0.6,
+        "median": 0.333,
+        "min": 0.333,
+        "max": 1.0
+      }
+    }
+  }
+}
