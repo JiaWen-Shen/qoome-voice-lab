@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "stage": "2（縮版，方法驗證，無 AI 模仿稿）",
+    "generated": "2026-10-18",
+    "chunk_cjk": 1000,
+    "topk_chars": 200,
+    "impostor_iters": 200,
+    "anchor": "SCM 著作 2002 Tier A（Iven 純手寫）",
+    "impostor_primary": "范冰《增長黑客》s2twp 簡→繁",
+    "boundary": "2002 錨＋單話題＋impostor 池薄；只驗方法，非 present-self gate，不進 style_pack。",
+    "s2tw_leftover_simp_in_top100": []
+  },
+  "iven_vs_fanbing": {
+    "case": "Iven(SCM) held-out vs 范冰",
+    "n_known": 61,
+    "n_test": 22,
+    "n_impostor": 159,
+    "delta_auroc_test_vs_impostor": 0.914,
+    "impostors_gi_target_test_mean": 0.941,
+    "impostors_gi_impostor_mean": 0.623
+  },
+  "control_fanbing_vs_scm": {
+    "case": "范冰 held-out vs SCM",
+    "n_known": 79,
+    "n_test": 80,
+    "n_impostor": 83,
+    "delta_auroc_test_vs_impostor": 0.98,
+    "impostors_gi_target_test_mean": 0.993,
+    "impostors_gi_impostor_mean": 0.463
+  }
+}

@@ -284,7 +284,7 @@ Karen 未來要跑，觸發條件見 Vault plan「未來（重量版觸發前提
 > 執行到一半，Iven 指出 personal-wiki 的 `sources/` 才是原始語料庫、且 ingest pipeline **早已標註語料分級**
 > （`AGENTS.md §語料分級`：Tier A＝Iven 純手寫＝文筆 DNA 基準）。兩個結果因此翻盤：
 > 1. **Stage 0 不是「0 語料」**：純 Iven Tier A 存在——**SCM 著作《供應鏈管理的第一本書》(2002)** .doc Author=Iven、~84k 字，轉錄於 `sources/books/scm-book/`；另有魔幣金服/PPspa 等 iven-ventures Tier A（待指認）。
-> 2. **Stage 1「無分離」根因是用錯語料**（當時無 Tier A 錨、被迫用 Tier B 忘機）。`wiki/soul/表達dna-文筆基準.md` 用 SCM Tier A **已算出文筆指紋**（確定性 1.61/猶疑 1.47 千字、轉折、類比密度）+ Iven 證言的 2002→現代演化，早於且優於本輪。
+> 2. **Stage 1「無分離」可能主因是用錯語料（未驗證）**（當時無 Tier A 錨、被迫用 Tier B 忘機）。`wiki/soul/表達dna-文筆基準.md` 用 SCM Tier A **已算出文筆指紋**（確定性 1.61/猶疑 1.47 千字、轉折、類比密度）+ Iven 證言的 2002→現代演化，早於且優於本輪。
 > 下方 Stage 0/1 原始記錄保留，但結論以本更正為準。
 
 ### Stage 0 — 語料盤點（`corpus_audit/`）
@@ -302,6 +302,12 @@ Karen 未來要跑，觸發條件見 Vault plan「未來（重量版觸發前提
 - ⚠️ **不過度解讀**：正例 28 篇裡 26 篇是道家哲學 **AI-協作**長文、對照是 AI 商業短貼文，話題/文類/長度/作者純度同時不同（同 B3.5 混淆）。**沒有純 Iven prose 錨，這組數字不具判準地位**；頂多提示「淺層詞頻 ≠ 篇章推理結構」，但不足以當結論。
 - **Stage 1 gate：未過（未分離＋語料混淆），不硬調。** 依計劃「gate 過才對接」→ **未**在 `style_pack.json` 新增任何維度，`short_assertive`/`redefinition` 亦未動（改 rubric 須 Iven 確認方向）。
 
-### Stage 2/3 — 未啟動（gate + 依賴）
-- Stage 0 gate 未過；Rscript/`stylo::imposters` 未安裝；需新產 AI 模仿稿 + 繁中 impostor 語料。
-- LLM 生成管道可用（ANTHROPIC/RDSEC gateway 已設）。真正缺的是**純 Iven 語料來源**（QB 作者確認 or 新供稿），待 Karen/Iven 決策。
+### Stage 2（縮版）— 方法驗證跑了，正對照通過（`topic_controlled_experiment/`）
+- 找到 Tier A 錨後改走計劃 Stage 2。本輪 = **方法驗證 + 正對照**，不含 AI 模仿稿（外送帳號待確認）。
+- `verify.py`：字元層 top-200 distortion + Burrows's Delta + 純 Python Koppel-Winter Impostors（免 R）。
+- 結果：**Iven(SCM) held-out vs 范冰 Delta AUROC 0.914；正對照 范冰 vs SCM 0.98（GI 0.99 vs 0.46 通過）**。簡→繁轉換無殘留。遠勝 embedding 0.47/0.55 與 LIWC 0.39。
+- ⚠️ 邊界：SCM 2002 錨、單話題、impostor 只有范冰一位 + 話題/年代/變體未控 → **只證明「繁中作者驗證方法可行」，非 Iven 風格判準、非 present-self gate、不進 style_pack**。真正判準要補 AI 同話題模仿稿（固定話題）+ 第 2 話題 Tier A。
+- 對 Stage 1 的回看：LIWC「無分離」的**可能主因是用錯語料（未驗證）**——本輪沒重跑 LIWC；但字元層方法在正確錨上有鑑別力，佐證問題在語料/特徵選擇而非「作者驗證不可行」。
+
+### Stage 3 — 未啟動
+- 需 Stage 2 的 AI 模仿稿負例正向後才做；present-self gate 另需**現代** Tier A 錨（綠世界 2023-24 手寫，待 Iven 確認）。
