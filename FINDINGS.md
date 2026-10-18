@@ -302,12 +302,13 @@ Karen 未來要跑，觸發條件見 Vault plan「未來（重量版觸發前提
 - ⚠️ **不過度解讀**：正例 28 篇裡 26 篇是道家哲學 **AI-協作**長文、對照是 AI 商業短貼文，話題/文類/長度/作者純度同時不同（同 B3.5 混淆）。**沒有純 Iven prose 錨，這組數字不具判準地位**；頂多提示「淺層詞頻 ≠ 篇章推理結構」，但不足以當結論。
 - **Stage 1 gate：未過（未分離＋語料混淆），不硬調。** 依計劃「gate 過才對接」→ **未**在 `style_pack.json` 新增任何維度，`short_assertive`/`redefinition` 亦未動（改 rubric 須 Iven 確認方向）。
 
-### Stage 2（縮版）— 方法驗證跑了，正對照通過（`topic_controlled_experiment/`）
-- 找到 Tier A 錨後改走計劃 Stage 2。本輪 = **方法驗證 + 正對照**，不含 AI 模仿稿（外送帳號待確認）。
-- `verify.py`：字元層 top-200 distortion + Burrows's Delta + 純 Python Koppel-Winter Impostors（免 R）。
-- 結果：**Iven(SCM) held-out vs 范冰 Delta AUROC 0.914；正對照 范冰 vs SCM 0.98（GI 0.99 vs 0.46 通過）**。簡→繁轉換無殘留。遠勝 embedding 0.47/0.55 與 LIWC 0.39。
-- ⚠️ 邊界：SCM 2002 錨、單話題、impostor 只有范冰一位 + 話題/年代/變體未控 → **只證明「繁中作者驗證方法可行」，非 Iven 風格判準、非 present-self gate、不進 style_pack**。真正判準要補 AI 同話題模仿稿（固定話題）+ 第 2 話題 Tier A。
-- 對 Stage 1 的回看：LIWC「無分離」的**可能主因是用錯語料（未驗證）**——本輪沒重跑 LIWC；但字元層方法在正確錨上有鑑別力，佐證問題在語料/特徵選擇而非「作者驗證不可行」。
+### Stage 2（縮版）— 話題控制實驗，判定「未決」（`topic_controlled_experiment/`）
+- 找到 Tier A 錨（SCM）後走計劃 Stage 2：`verify.py` 字元層 distortion + Burrows's Delta + 純 Python Impostors（免 R），全組長度對齊 350 CJK 字。AI 負例：Karen 核准「用個人帳號」→ 本 session 先生成 10 篇同話題稿（只餵 02/03 標題），12 字逐字串洩漏 0。
+- ⚠️ **方法 bug 先修**：原用 top-100 高頻字當 distortion，但單話題池 top-100 有 **72 個是內容字** → 漏話題，所有 top-k AUROC 不可判讀（含那個看似驚人的 0.205「反轉」——實為 AI 稿話題字比 SCM 真章節更密的飽和偽影）。改**固定功能字集（~60 字，話題中性）**重測。
+- 功能字結果（AUROC）：正對照 范冰 vs SCM 0.691；Iven vs 范冰（異作者）0.798；★ **Iven vs 同話題 AI 0.595（按章）/0.545（混章）**——反轉消失、只剩微弱正向。
+- **結論＝未決**：不能判死（無反轉、仍微弱正向）、也不能說可行（~0.55 太弱 + 負例太弱）。字元功能字層作者訊號本來就弱（連真作者正對照也才 0.69）。要判需計劃指定的「刻意模仿稿」≥20 篇（獨立呼叫、非零溫、明示模仿、個人 API key——待指認位置）。
+- **給 Stage 3 的教訓**：`style_vec_distance` 是同款「到錨 centroid 單類距離」，本輪已證它會因話題飽和反轉 → Stage 3 須話題不變表徵 + 兩類（vs AI-known）對照，別只靠單類距離。
 
-### Stage 3 — 未啟動
-- 需 Stage 2 的 AI 模仿稿負例正向後才做；present-self gate 另需**現代** Tier A 錨（綠世界 2023-24 手寫，待 Iven 確認）。
+### Stage 3 — 未啟動（決策點）
+- 決策：補強 Stage 2 負例後重判，或直接評估 Stage 3 風格 embedding（唯一未被否定路線，但須採兩類設計）。
+- present-self gate 另需**現代** Tier A 錨——綠世界 2023-24 匯報 Karen 已確認純手寫，可當現代錨。

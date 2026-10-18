@@ -1,31 +1,89 @@
 {
   "meta": {
-    "stage": "2（縮版，方法驗證，無 AI 模仿稿）",
+    "stage": "2（縮版，含同話題 AI 控制實驗 + distortion 診斷）",
     "generated": "2026-10-18",
-    "chunk_cjk": 1000,
-    "topk_chars": 200,
-    "impostor_iters": 200,
+    "chunk_cjk": 350,
+    "func_chars_n": 62,
+    "impostor_iters": 120,
+    "primary_features": "固定功能字集 n=62（話題中性）",
+    "diagnostic_features": "高頻 top-100 字（已證實單話題池 72/100 是內容字＝洩漏話題）",
+    "length_matched": "全組對齊 350 CJK 字（AI 稿最短組的量級）",
     "anchor": "SCM 著作 2002 Tier A（Iven 純手寫）",
     "impostor_primary": "范冰《增長黑客》s2twp 簡→繁",
-    "boundary": "2002 錨＋單話題＋impostor 池薄；只驗方法，非 present-self gate，不進 style_pack。",
-    "s2tw_leftover_simp_in_top100": []
+    "ai_negatives": "本 session 生成 10 篇同話題稿（只餵 02/03 標題），非刻意模仿 Iven 風格（n 小、單模型）",
+    "gate_status": "未決——先前 top-k 結果因 distortion 洩漏話題而不可判讀；改固定功能字重測見下。",
+    "boundary": "2002 錨＋非 present-self gate＋不進 style_pack；AI 負例弱（n=10、單模型、非刻意模仿）。",
+    "s2tw_leftover_simp_in_top100": [],
+    "ai_draft_filter": {
+      "leak_threshold": "12字逐字串",
+      "kept": 10,
+      "dropped_leak": 0,
+      "overlap_profile_note": "短 n-gram 重疊=共用領域詞/成語（話題控制的預期產物），非洩漏",
+      "overlap_profile": {
+        "drafts_with_shared_6gram": 9,
+        "drafts_with_shared_8gram": 6,
+        "drafts_with_shared_10gram": 4,
+        "drafts_with_shared_12gram": 0
+      },
+      "dropped_detail": []
+    }
   },
-  "iven_vs_fanbing": {
-    "case": "Iven(SCM) held-out vs 范冰",
-    "n_known": 61,
-    "n_test": 22,
-    "n_impostor": 159,
-    "delta_auroc_test_vs_impostor": 0.914,
-    "impostors_gi_target_test_mean": 0.941,
-    "impostors_gi_impostor_mean": 0.623
+  "func": {
+    "control_fanbing_vs_scm": {
+      "case": "[func]范冰 vs SCM",
+      "n_known": 228,
+      "n_test": 228,
+      "n_impostor": 237,
+      "delta_auroc_test_vs_impostor": 0.691,
+      "impostors_gi_target_test_mean": 0.219,
+      "impostors_gi_impostor_mean": 0.008
+    },
+    "iven_vs_fanbing": {
+      "case": "[func]Iven vs 范冰",
+      "n_known": 173,
+      "n_test": 64,
+      "n_impostor": 456,
+      "delta_auroc_test_vs_impostor": 0.798,
+      "impostors_gi_target_test_mean": 0.277,
+      "impostors_gi_impostor_mean": 0.041
+    },
+    "iven_vs_ai_sametopic": {
+      "case": "[func]Iven[按章] vs 同話題AI",
+      "n_known": 173,
+      "n_test": 64,
+      "n_impostor": 10,
+      "delta_auroc_test_vs_impostor": 0.595,
+      "impostors_gi_target_test_mean": 0.375,
+      "impostors_gi_impostor_mean": 0.041
+    },
+    "iven_vs_ai_mixedsplit": {
+      "case": "[func]Iven[混章] vs 同話題AI",
+      "n_known": 142,
+      "n_test": 95,
+      "n_impostor": 10,
+      "delta_auroc_test_vs_impostor": 0.545,
+      "impostors_gi_target_test_mean": 0.444,
+      "impostors_gi_impostor_mean": 0.046
+    }
   },
-  "control_fanbing_vs_scm": {
-    "case": "范冰 held-out vs SCM",
-    "n_known": 79,
-    "n_test": 80,
-    "n_impostor": 83,
-    "delta_auroc_test_vs_impostor": 0.98,
-    "impostors_gi_target_test_mean": 0.993,
-    "impostors_gi_impostor_mean": 0.463
+  "topk_diagnostic": {
+    "iven_vs_fanbing": {
+      "case": "[topk]Iven vs 范冰",
+      "n_known": 173,
+      "n_test": 64,
+      "n_impostor": 456,
+      "delta_auroc_test_vs_impostor": 0.788,
+      "impostors_gi_target_test_mean": 0.707,
+      "impostors_gi_impostor_mean": 0.169
+    },
+    "iven_vs_ai_sametopic": {
+      "case": "[topk]Iven vs 同話題AI",
+      "n_known": 173,
+      "n_test": 64,
+      "n_impostor": 10,
+      "delta_auroc_test_vs_impostor": 0.205,
+      "impostors_gi_target_test_mean": 0.482,
+      "impostors_gi_impostor_mean": 0.669
+    }
   }
 }
