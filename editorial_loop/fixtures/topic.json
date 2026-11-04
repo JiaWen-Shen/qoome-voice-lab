@@ -1,0 +1,6 @@
+{
+  "prompt": "AI 時代，專業工作者該不該自己養一個 AI 分身？",
+  "job_id": "proto-staging-0001",
+  "note": "樣本題（CF 真實輸出形狀）；真跑需 gateway staging job API＋n8n webhook＋憑證（Iven 環境）",
+  "is_synthetic": true
+}

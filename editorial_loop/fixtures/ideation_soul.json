@@ -1,0 +1,69 @@
+{
+  "provider_id": "test-ext-ideation",
+  "core_message": "別急著自己養分身——先問誰為它買單、拆得開不開、錯了收不收得回來。",
+  "why_care": "專業工作者怕被 AI 取代，但多數人問錯問題。",
+  "angle": "先立常識（自己養 AI 分身＝掌握未來），再反轉：真正的護城河不是你養了分身，是分身背後那層拆得開、對齊得了、收得回的設計。",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "doctor_view",
+      "text": "先別問『要不要養分身』，先問『這個分身讓誰有理由買單』——利益沒對齊，養得再像也沒人用。",
+      "thinking_ref": "v1#/thinking_fingerprints/0",
+      "must_keep": true
+    },
+    {
+      "claim_id": "C2",
+      "kind": "doctor_view",
+      "text": "分身真正值錢的不是會講話，是你的判斷能拆層封裝成可授權資產（E-LAC）；拆不開，就只是個貴的聊天機器人。",
+      "thinking_ref": "v1#/thinking_fingerprints/2",
+      "must_keep": true
+    },
+    {
+      "claim_id": "C3",
+      "kind": "doctor_view",
+      "text": "導入前先當駭客：想清楚『別人會怎麼鑽這個分身的漏洞』，再把通道封死，而不是先想怎麼獎勵使用。",
+      "thinking_ref": "v1#/thinking_fingerprints/1",
+      "must_keep": false
+    },
+    {
+      "claim_id": "C4",
+      "kind": "doctor_view",
+      "text": "可逆性優先：先做收得回的小實驗，別一步壓死在單一平台或單一模型上。",
+      "thinking_ref": "v1#/thinking_fingerprints/3",
+      "must_keep": false
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B1",
+      "line": "常識開場：人人都在說要養 AI 分身",
+      "claim_ids": [],
+      "essential": true
+    },
+    {
+      "beat_id": "B2",
+      "line": "反轉：護城河不在分身本身",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ],
+      "essential": true
+    },
+    {
+      "beat_id": "B3",
+      "line": "怎麼做：反套利＋可逆",
+      "claim_ids": [
+        "C3",
+        "C4"
+      ],
+      "essential": false
+    }
+  ],
+  "metaphor": "分身是竹簃，抓到魚（判斷資產化）才是目的",
+  "sensitivity": {
+    "disclaimer_needed": false,
+    "notes": null
+  },
+  "mode": "normal",
+  "is_synthetic": true
+}

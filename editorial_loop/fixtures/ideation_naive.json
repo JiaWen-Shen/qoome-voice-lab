@@ -1,0 +1,54 @@
+{
+  "provider_id": "test-ideation-v2",
+  "core_message": "AI 分身是未來趨勢，專業工作者應該及早布局。",
+  "why_care": "不跟上會被淘汰。",
+  "angle": "盤點 AI 分身的 5 大好處，鼓勵讀者及早開始。",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "kind": "research",
+      "text": "AI 分身能 24 小時服務客戶，提升效率。",
+      "finding_ids": [],
+      "must_keep": true
+    },
+    {
+      "claim_id": "C2",
+      "kind": "research",
+      "text": "個人品牌可透過 AI 分身規模化擴散。",
+      "finding_ids": [],
+      "must_keep": false
+    },
+    {
+      "claim_id": "C3",
+      "kind": "research",
+      "text": "早期採用者能建立先行者優勢。",
+      "finding_ids": [],
+      "must_keep": false
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B1",
+      "line": "開場：AI 分身浪潮來了",
+      "claim_ids": [],
+      "essential": true
+    },
+    {
+      "beat_id": "B2",
+      "line": "五大好處",
+      "claim_ids": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "essential": true
+    }
+  ],
+  "metaphor": "搭上 AI 列車",
+  "sensitivity": {
+    "disclaimer_needed": false,
+    "notes": null
+  },
+  "mode": "normal",
+  "is_synthetic": true
+}

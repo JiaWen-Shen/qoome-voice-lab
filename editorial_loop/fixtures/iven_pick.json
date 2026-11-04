@@ -1,0 +1,13 @@
+{
+  "picked": "soul",
+  "rationale": "樣本（非 Iven 真實作答，供原型驗證用）。soul 版的切角是我會走的——先立常識再反轉、把重點放在利益對齊跟拆層授權，而不是列好處清單。naive 版是典型 AI 吐的『五大好處』，誰都能寫，不是我。",
+  "source": "cf_job:proto-staging-0001",
+  "dimensions_scored": [
+    "argument_tension",
+    "exclusivity"
+  ],
+  "confidence": "weak",
+  "confidence_note": "原型樣本，非 Iven 第一手作答；僅證明 CF ideation → preference_pair 端到端接得上。",
+  "trigger": "C",
+  "is_synthetic": true
+}
