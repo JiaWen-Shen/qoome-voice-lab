@@ -1,5 +1,11 @@
 # Iven-Voice 核心迴圈 — 旁路 spike
 
+> ⚠️ **名字只是歷史由來——這裡是「通用 soul/voice 旁路驗證場」，不只給 Iven voice。**
+> - **立論層（argument layer）POC** 放這裡：`argument_layer/`（規劃中，2026-12-08）。
+> - **維醫發文寫手訓練的底座**也沿著這條 POC 做（維醫語料去識別後才入）。
+> - 規格來源：Vault `Qoome-Edge-Console/01-靈魂模組/寫手像人類寫手/維醫寫手/`（執行版本 §0.6 POC 落點、立論層獨立化提案 v0.1）。
+> - 驗過才進真 `qoome-soul` 工廠（先 POC 再進 soul，Karen 2026-12-08）。
+
 離線驗證「改寫 → gate → 退件重寫 → 回收」決策迴圈，證明回灌管線會動。
 **不碰 n8n、不碰編輯台 UI、不接 production。** 對齊 Iven PR#1 comment：LangGraph 重構 + 編輯檯分工。
 
