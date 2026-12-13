@@ -61,6 +61,22 @@ def judge_stub(topic: str, candidates: list[dict]) -> dict[str, float]:
     return out
 
 
+def judge_file(topic: str, candidates: list[dict], path: str) -> dict[str, float]:
+    """真語意判定，但分數來自已存檔的模型評分（judges/*.json），不打 API、不需金鑰。
+    用途：在拿不到 API key 的環境下仍能驗「挑到的立論真的切題嗎」，且結果可重跑覆核。
+    檔裡缺某個 id 就丟錯——不靜默補 0，免得把「沒評到」當成「不相關」。
+    """
+    import json, pathlib
+    d = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    table = d["scores"].get(topic)
+    if table is None:
+        raise SystemExit(f"judge 檔沒有這個題目的評分：{topic}")
+    missing = [a["id"] for a in candidates if a["id"] not in table]
+    if missing:
+        raise SystemExit(f"judge 檔缺這些候選的評分：{missing}（題目：{topic}）")
+    return {a["id"]: float(table[a["id"]]) for a in candidates}
+
+
 def judge_real(topic: str, candidates: list[dict], model: str = "claude-sonnet-5-5") -> dict[str, float]:
     """真語意判定：把題目與候選立論交給模型評相關性（鐵律 #11）。需要 ANTHROPIC_API_KEY（花 Karen 的額度）。"""
     import anthropic  # 延後 import：--stub 不需要這個依賴
@@ -86,13 +102,19 @@ def judge_real(topic: str, candidates: list[dict], model: str = "claude-sonnet-5
 def select(
     library: dict, topic: str, platform: str, k: int = 2,
     used_ids: set[str] | None = None, real: bool = False, model: str = "claude-sonnet-5-5",
+    judge_path: str | None = None,
 ) -> dict:
     used_ids = used_ids or set()
     cands = eligible(library, platform, used_ids)
     if not cands:
         return {"picked": [], "judge": "none", "exhausted": True, "pool_size": 0}
 
-    scores = judge_real(topic, cands, model) if real else judge_stub(topic, cands)
+    if judge_path:
+        scores = judge_file(topic, cands, judge_path)
+    elif real:
+        scores = judge_real(topic, cands, model)
+    else:
+        scores = judge_stub(topic, cands)
     # ① 選：相關性取前 k（id 收尾讓結果 deterministic）
     by_relevance = sorted(cands, key=lambda a: (-scores[a["id"]], a["id"]))
     picked = by_relevance[:k]
@@ -100,7 +122,7 @@ def select(
     picked = sorted(picked, key=lambda a: (EVIDENCE_RANK[a["evidence_level"]], a["id"]))
     return {
         "picked": picked,
-        "judge": "real-llm" if real else "STUB(非語意判定)",
+        "judge": ("MODEL(存檔評分：" + judge_path + ")") if judge_path else ("real-llm" if real else "STUB(非語意判定)"),
         "exhausted": False,
         "pool_size": len(cands),
         "scores": {a["id"]: round(scores[a["id"]], 4) for a in cands},
@@ -128,6 +150,7 @@ if __name__ == "__main__":
     ap.add_argument("--platform", default="threads")
     ap.add_argument("-k", type=int, default=2)
     ap.add_argument("--real", action="store_true", help="用真 LLM 語意判定（需 ANTHROPIC_API_KEY，會花額度）")
+    ap.add_argument("--judge-file", help="改用已存檔的模型語意評分（judges/*.json）：真語意判定、不打 API、可重跑覆核")
     ap.add_argument("--library", default=str(HERE / "fixtures/library.synthetic.json"))
     args = ap.parse_args()
 

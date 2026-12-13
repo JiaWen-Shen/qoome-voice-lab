@@ -6,7 +6,7 @@
   V2 注入只帶挑中的 k 條       ← 證得到
   V3 注入字數沒超過現況基線    ← 證得到（算得出來的字數）
   V4 庫規模＝不重複的硬天花板  ← 證得到（邊界行為）
-  ✗ 語意層不重複（兩條不同 id 其實在講同一件事）← **stub 證不到**，要 LLM 語意判
+  V5 語意層不重複（兩條不同 id 其實在講同一件事）← stub 證不到；用 --judge-file／--real 才驗得到
     （POOL-03 的驗收就是用 LLM 語意判三層，見 Vault POOL-03-根因定稿）
   ✗ 寫出來像不像本人 ← 不在本 POC；走本 repo 既有 blind_test／style_distance
 
@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -86,7 +87,29 @@ def main(path: str) -> int:
     print(f"{'✅' if v4 else '⚠️'} V4 庫規模天花板：{cfg['platform']} 可用現役 {len(live)} 條、本輪需 {need} 條"
           f" → {'撐得住' if len(live) >= need else f'只排得下 {fits} 篇，之後要補庫'}")
     print()
-    print("✗ 未證（stub 做不到）：語意層不重複（不同 id 講同一件事）、寫出來像不像本人")
+    # ---- V5 語意層不重複：id 不同但在講同一件事（stub 沒有語意資訊，驗不到）
+    jp = re.search(r"存檔評分：([^)）]+)", cfg["judge"])
+    if jp:
+        jd = json.loads((HERE / jp.group(1)).read_text(encoding="utf-8"))
+        ov = jd.get("semantic_overlap_found", [])
+        hits = [o for o in ov if o["pair"][0] in all_ids and o["pair"][1] in all_ids]
+        if hits:
+            print(f"❌ V5 語意層**有**重複：{len(hits)} 組——id 不同但在講同一件事")
+            for o in hits:
+                print(f"      {o['pair'][0]}＋{o['pair'][1]}：{o['why']}")
+            print("      → V1（id 層）是綠的，但這一輪實際上重複了。去重要做在語意層，不是只比 id")
+        else:
+            print(f"✅ V5 語意層不重複（比對 judge 檔標出的 {len(ov)} 組近義）")
+    else:
+        print("➖ V5 語意層不重複：stub 判定沒有語意資訊，驗不到（要 --judge-file 或 --real）")
+    print()
+    print((
+
+        "✗ 未證（stub 做不到）：語意層不重複（不同 id 講同一件事）、寫出來像不像本人"
+        if "STUB" in cfg["judge"] else
+        "✗ 未證：寫出來像不像本人（要走 blind_test／style_distance）。"
+        "語意層相關性已由模型判定；語意重複見 judge 檔的 semantic_overlap_found"
+    ))
     if fails:
         print("\n失敗項：")
         for f in fails:

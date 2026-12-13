@@ -46,13 +46,13 @@ def stub_write(topic: str, injection: str, voice: str, picked: list[dict]) -> st
     return f"[稿·stub] 題目={topic}｜立論={ids}｜口吻={voice}\n{injection}"
 
 
-def run(library: dict, n: int, k: int, platform: str, real: bool) -> dict:
+def run(library: dict, n: int, k: int, platform: str, real: bool, judge_path: str | None = None) -> dict:
     used: set[str] = set()
     posts = []
     d0 = date(2026, 12, 13)
     for i in range(n):
         topic = TOPICS[i % len(TOPICS)]
-        r = select(library, topic, platform, k, used_ids=used, real=real)
+        r = select(library, topic, platform, k, used_ids=used, real=real, judge_path=judge_path)
         if r["exhausted"] or len(r["picked"]) < k:
             posts.append({
                 "post_id": f"P{i+1}", "date": str(d0 + timedelta(days=i)), "topic": topic,
@@ -76,7 +76,8 @@ def run(library: dict, n: int, k: int, platform: str, real: bool) -> dict:
             "exhausted": False,
         })
     return {
-        "config": {"n": n, "k": k, "platform": platform, "judge": "real-llm" if real else "STUB(非語意判定)"},
+        "config": {"n": n, "k": k, "platform": platform,
+                   "judge": (f"MODEL(存檔評分：{judge_path})" if judge_path else ("real-llm" if real else "STUB(非語意判定)"))},
         "posts": posts,
         "library_after": library,
     }
@@ -88,11 +89,12 @@ if __name__ == "__main__":
     ap.add_argument("-k", type=int, default=1, help="每篇挑幾條立論")
     ap.add_argument("--platform", default="threads", choices=list(VOICE_TEMPLATES))
     ap.add_argument("--real", action="store_true")
+    ap.add_argument("--judge-file", help="用存檔的模型語意評分（judges/*.json），不打 API")
     ap.add_argument("--library", default=str(HERE / "fixtures/library.synthetic.json"))
     ap.add_argument("--out", default=str(HERE / "results/run.json"))
     args = ap.parse_args()
 
-    out = run(load(args.library), args.n, args.k, args.platform, args.real)
+    out = run(load(args.library), args.n, args.k, args.platform, args.real, args.judge_file)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     for p in out["posts"]:
         if p["exhausted"]:

@@ -23,10 +23,19 @@ python3 pipeline_demo.py -k 2 -n 5 --out results/run-k2.json   # 看立論庫枯
 python3 verify.py results/run-k2.json
 
 python3 selector.py --topic "..." -k 2   # 只看選立論那一步
-python3 pipeline_demo.py --real          # 真 LLM 語意選立論（需 ANTHROPIC_API_KEY，花額度）
+
+# 真語意判定（三種 judge）
+python3 pipeline_demo.py --judge-file judges/scores_model-session_2026-12-13.json \
+        --out results/run-judged.json    # 存檔的模型評分：真語意、不打 API、可重跑覆核
+python3 verify.py results/run-judged.json
+python3 pipeline_demo.py --real          # 打真 LLM（需 ANTHROPIC_API_KEY，花額度）
 ```
 
-無第三方依賴（`--real` 才需要 `anthropic`）。
+無第三方依賴（只有 `--real` 需要 `anthropic`）。
+
+**三種 judge 的差別**：`stub`＝deterministic 假分數，只證管線會動，**不是語意判定**；
+`--judge-file`＝把模型的語意評分先存成檔再餵進來，**是**語意判定且結果可覆核（分數與理由都在檔裡）；
+`--real`＝每次現打 LLM。`judges/*.json` 另記 `semantic_overlap_found`（哪幾條其實在講同一件事），供 V5 用。
 
 ## 檔案
 
@@ -53,18 +62,31 @@ python3 pipeline_demo.py --real          # 真 LLM 語意選立論（需 ANTHROP
 > 第一版寫成「證據先排、同級才比相關性」，等於讓一條**證據強但離題**的立論贏過**證據中等但切題**的——已改掉。
 > 若日後要讓證據決定誰被選，那要是 v0.2 的明文決策。
 
-## 驗收結果（stub，2026-12-13）
+## 驗收結果（2026-12-13）
 
-`n=5, k=1, threads`：
+### 模型語意判定（`--judge-file`，`n=5, k=1, threads`）
 
 | | 項目 | 結果 |
 |---|---|---|
-| V1 | 同作者連 5 篇立論不重複（id 層） | ✅ A7→A5→A3→A1→A2 |
+| V1 | 同作者連 5 篇立論不重複（id 層） | ✅ A6→A1→A3→A2→A5 |
 | V2 | 注入只帶挑中的 k 條，沒把整庫塞進 prompt | ✅ |
-| V3 | 注入字數 ≤ 現況 `centerRefs` 基線 | ✅ 最大 58 字｜全庫 2004 字｜基線 242 字（取代後淨省 184 字） |
+| V3 | 注入字數 ≤ 現況 `centerRefs` 基線 | ✅ 最大 57 字｜全庫 2004 字｜基線 242 字（取代後淨省 185 字） |
 | V4 | 庫規模天花板 | ✅ 可用現役 6 條、需 5 條 |
+| V5 | **語意層不重複** | ❌ **抓到 1 組**：A1＋A2 都架在「誰買單」的框架上 |
 
-`n=5, k=2`：V1–V3 綠（注入最大 106 字），**V4 只排得下 3 篇**就枯竭。
+`k=2`：第 4 篇枯竭（可用 0、需 2）。
+
+### stub 跑同一組的對照：**stub 在 5 篇裡挑錯 4 篇**
+
+| 題目 | stub 挑的 | 模型挑的 |
+|---|---|---|
+| 要不要現在就導入 AI 工具 | A7 | **A6**（「趁早做錯方向比晚做更貴」直接回答時機） |
+| 導入前該先問什麼 | A5（會做不等於能交付——**答非所問**） | **A1**（先定受益者與理由再談功能） |
+| 小團隊的導入節奏 | A3 | A3（唯一一致） |
+| 導入失敗最常見的原因 | A1 | **A2** |
+| 怎麼判斷該自己做還是外包 | A2 | **A5**（拆層封裝、否則永遠賣時間——這題的正解） |
+
+→ 這就是為什麼 stub 的綠燈不能當「挑得準」的證據：**管線會動 ≠ 挑得對**。
 
 ⚠️ **V3 的數字是「合成 soul 規模」**，不是產線數字。基線照 `lib/soul.ts` 的 `centerRefs` 真公式算
 （`thinking_fingerprints` ＋ `soul_layers`，**不含 `stances`**），但真 soul 的指紋條數與字長都比合成的大。
@@ -77,11 +99,11 @@ python3 pipeline_demo.py --real          # 真 LLM 語意選立論（需 ANTHROP
 | L1 立論可列舉、可標記用過、跨篇 id 不重複 | ✅ | — |
 | L2 「先存再選」管線串得起來（選立論→選口吻→寫稿） | ✅ | — |
 | L3 注入預算：取代 `centerRefs` 而非加總 | ✅ 字數算得出來 | 真 prompt 要在 agent-pool 量 `r51-5` 邊際 |
-| L4 挑到的立論真的切題 | ❌ stub 是假分數 | `--real`（LLM 語意判） |
-| L5 語意層不重複（不同 id 其實在講同一件事） | ❌ | LLM 語意判三層，比照 POOL-03 驗收 |
+| L4 挑到的立論真的切題 | ✅ 已用模型判定（`--judge-file`） | 產線要接真 LLM judge |
+| L5 語意層不重複（不同 id 其實在講同一件事） | ⚠️ **已驗出問題**：V5 抓到 A1＋A2 | 自動化要讓 judge 每輪回報近義對，不是查靜態清單 |
 | L6 寫出來像不像本人 | ❌ 不在本 POC | 本 repo 既有 `blind_test_drafts`／`style_distance_calibrate` |
 
-## POC 跑出來的三個設計發現（要回寫進提案）
+## POC 跑出來的四個設計發現（1–3 已回寫進提案 v0.2 PR iven-qoome/qoome-soul#13；第 4 項是模型判定後才發現）
 
 1. **庫規模＝跨篇不重複的硬天花板**：連 N 篇 × 每篇 k 條 ≤ 可用現役條目數。合成庫 7 條現役（threads 命中 6）時，`k=2` 只撐 3 篇就枯竭。
    → 提案缺一段「補庫機制」：枯竭時走校準產生／A2 回流補條目，還是允許重用最久沒用過的？**這是提案 v0.2 要補的空白**。
@@ -98,6 +120,12 @@ python3 pipeline_demo.py --real          # 真 LLM 語意選立論（需 ANTHROP
    （POOL-03 的根因「立論 centerRefs 每天錨同一條 F4」也是住在 author-argument，不是寫手。）
 3. **候選區（`status=="候選"`）要有升級路徑**：POC 讓候選不出場（比照 `candidate_pool`，回饋先不升），但提案沒定「候選→現役」由誰、依什麼升。
    → 依七題 §2「立論由操盤手自理」推論應該是操盤手手動升，但提案該寫明。
+4. **跨篇去重要做在語意層，不是只比 id**（2026-12-13 模型判定跑出來的新發現）。
+   模型判定那一輪 **V1（id 層）是綠的，但實際上重複了**：A1「先定誰有理由買單」與 A2「一開始沒人買單的日後最貴」
+   是同一個「誰買單」框架的兩種說法，卻被排進同一組 5 篇裡。
+   → 提案的 `usage_log` 只擋得住同一個 id 再用，擋不住「換個 id 講同一件事」。
+   需要的是**選立論時讓 judge 同時回報與已用條目的近義關係**，或在建庫時就標 `near_duplicate_of`。
+   也因此 V1 綠燈的意義很有限——它只證明程式沒重複發同一個 id。
 
 ## 不碰什麼
 
