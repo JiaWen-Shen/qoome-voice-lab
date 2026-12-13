@@ -1,4 +1,4 @@
-# qoome-iven-voice-spike — Project Context
+# qoome-iven-voice-spike — Project Context（語料分家後：iven/ 與 karen/ 分開，見 README 目錄分工）
 
 離線 spike：驗證「改寫 → gate → 退件重寫 → 回收」核心迴圈，探索 Iven voice 的可 clone 邊界。**不碰 n8n、不碰編輯台 UI、不接 production**。
 

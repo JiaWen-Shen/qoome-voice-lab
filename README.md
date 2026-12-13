@@ -1,10 +1,21 @@
-# Iven-Voice 核心迴圈 — 旁路 spike
+# Soul／Voice 旁路驗證場
 
-> ⚠️ **名字只是歷史由來——這裡是「通用 soul/voice 旁路驗證場」，不只給 Iven voice。**
-> - **立論層（argument layer）POC** 放這裡：`argument_layer/`（規劃中，2026-12-08）。
-> - **維醫發文寫手訓練的底座**也沿著這條 POC 做（維醫語料去識別後才入）。
-> - 規格來源：Vault `Qoome-Edge-Console/01-靈魂模組/寫手像人類寫手/維醫寫手/`（執行版本 §0.6 POC 落點、立論層獨立化提案 v0.1）。
-> - 驗過才進真 `qoome-soul` 工廠（先 POC 再進 soul，Karen 2026-12-08）。
+> **通用 soul/voice 旁路驗證場**，不只給一個人的 voice。
+> - **立論層（argument layer）POC**：`argument_layer/`（2026-12-13 跑綠，合成資料）
+> - **編輯迴圈**：`editorial_loop/`
+> - 規格來源：Vault `Qoome-Edge-Console/01-靈魂模組/寫手像人類寫手/`
+> - 驗過才進真 `qoome-soul` 工廠（先 POC 再進 soul，Karen 2026-12-08）
+
+## 目錄分工（2026-12-13 起語料分家）
+
+| 路徑 | 內容 | 語料歸屬 |
+|---|---|---|
+| `iven/` | Iven voice 的語料、衍生物與全套機制（原本散在根目錄，整包搬進來；**從 `iven/` 底下執行**） | Iven |
+| `karen/` | Karen 本人風格——**只放抽取後的特徵，不放原文**（見 `karen/README.md`） | Karen |
+| `argument_layer/` | 立論層 POC，合成資料、不綁任何人 | 通用 |
+| `editorial_loop/` | 改寫→gate→退件→回收迴圈 | 通用 |
+
+⛔ **任何人的原始語料都不進這個 repo 的公開面**；原文留各自的 Vault。
 
 離線驗證「改寫 → gate → 退件重寫 → 回收」決策迴圈，證明回灌管線會動。
 **不碰 n8n、不碰編輯台 UI、不接 production。** 對齊 Iven PR#1 comment：LangGraph 重構 + 編輯檯分工。
@@ -25,6 +36,8 @@
 > L5「像不像本人」prompt-only 有 ceiling（EMNLP 2025 ~30-40%），最終需 Iven，未來考慮 LoRA/activation steering。
 
 ## 跑
+
+> `iven/` 的腳本請 `cd iven` 後再跑（相對路徑整包一起搬，對應關係不變）。
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
