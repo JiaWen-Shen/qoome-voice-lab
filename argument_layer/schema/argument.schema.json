@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "argument.schema.json",
+  "title": "立論層（argument）條目 — POC v0.1",
+  "description": "對應 qoome-soul/docs/提案-立論層獨立化-v0.1.md §3。POC 用，不是 soul.schema.json 的一部分；提案 §10 明定 v1 不改 soul.schema.json。generic：不含任何店名／療程／範例句（鐵律 #15）。",
+  "type": "object",
+  "required": ["version", "parent_soul", "arguments"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "立論段自己的版本（提案 §6：argument vM，與核心 vN 解耦）",
+      "pattern": "^v[0-9]+$"
+    },
+    "parent_soul": {
+      "type": "string",
+      "description": "這份立論庫掛在哪個 soul 版本上（核心改版不必動立論）"
+    },
+    "is_synthetic": {
+      "type": "boolean",
+      "description": "true＝合成資料。POC repo 是 public，不得放真 Edge 的 soul／立論內容。"
+    },
+    "arguments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/argument" }
+    }
+  },
+  "$defs": {
+    "argument": {
+      "type": "object",
+      "required": ["id", "parent", "claim", "platforms", "evidence_level", "status", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^A[0-9]+$" },
+        "parent": {
+          "type": "string",
+          "description": "歸屬哪條核心。沿用 CF ideation 既有的 thinking_ref 形狀（見 editorial_loop/fixtures/ideation_soul.json）：'<soul 版本>#/thinking_fingerprints/<index>' 或 '#/stances/<index>'。提案 §3：立論必然由核心而來。",
+          "pattern": "^[^#]*#/(thinking_fingerprints|stances)/[0-9]+$"
+        },
+        "claim": { "type": "string", "description": "這條立論主張什麼（倡議主題＋切入角度）" },
+        "platforms": {
+          "type": "array",
+          "description": "適用平台／時機",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "evidence_level": {
+          "type": "string",
+          "description": "證據強度。接 #1428／agent-pool#74『證據強先排』的排序依據（提案 §5）。",
+          "enum": ["strong", "moderate", "weak"]
+        },
+        "usage_log": {
+          "type": "array",
+          "description": "用過沒、用在哪篇（跨篇去重）。POC 只記 post_id 與日期。",
+          "items": {
+            "type": "object",
+            "required": ["post_id"],
+            "properties": {
+              "post_id": { "type": "string" },
+              "date": { "type": "string" },
+              "platform": { "type": "string" }
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "候選區概念比照 soul 的 candidate_pool（提案 §3）：回饋先不升為現役。",
+          "enum": ["候選", "現役"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["本人語料", "問診記錄靈感", "校準產生"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "version": "v1",
+  "parent_soul": "v1",
+  "is_synthetic": true,
+  "arguments": [
+    {
+      "id": "A1",
+      "parent": "v1#/thinking_fingerprints/0",
+      "claim": "工具選擇要從『誰有理由買單』倒推：先定受益者與他的理由，再談功能清單。",
+      "platforms": ["threads", "longform"],
+      "evidence_level": "strong",
+      "usage_log": [],
+      "status": "現役",
+      "source": "本人語料"
+    },
+    {
+      "id": "A2",
+      "parent": "v1#/thinking_fingerprints/0",
+      "claim": "免費方案的真實成本在切換成本上——一開始沒人買單的東西，日後最貴。",
+      "platforms": ["threads"],
+      "evidence_level": "moderate",
+      "usage_log": [],
+      "status": "現役",
+      "source": "本人語料"
+    },
+    {
+      "id": "A3",
+      "parent": "v1#/thinking_fingerprints/1",
+      "claim": "可逆的決定快做、不可逆的慢做——把兩者混用同一套流程是多數團隊卡住的原因。",
+      "platforms": ["threads", "longform"],
+      "evidence_level": "strong",
+      "usage_log": [],
+      "status": "現役",
+      "source": "本人語料"
+    },
+    {
+      "id": "A4",
+      "parent": "v1#/thinking_fingerprints/1",
+      "claim": "先問『錯了怎麼退』再問『成功長怎樣』，退路設計本身就是方案的一部分。",
+      "platforms": ["longform"],
+      "evidence_level": "moderate",
+      "usage_log": [],
+      "status": "現役",
+      "source": "問診記錄靈感"
+    },
+    {
+      "id": "A5",
+      "parent": "v1#/thinking_fingerprints/2",
+      "claim": "會做不等於能交付——判斷要能拆層封裝，否則永遠賣的是你的時間。",
+      "platforms": ["threads", "longform"],
+      "evidence_level": "strong",
+      "usage_log": [],
+      "status": "現役",
+      "source": "本人語料"
+    },
+    {
+      "id": "A6",
+      "parent": "v1#/thinking_fingerprints/3",
+      "claim": "先承認『大家都說要趁早』，再指出趁早做錯的方向比晚做更貴。",
+      "platforms": ["threads"],
+      "evidence_level": "weak",
+      "usage_log": [],
+      "status": "現役",
+      "source": "校準產生"
+    },
+    {
+      "id": "A7",
+      "parent": "v1#/stances/0",
+      "claim": "用『看懂了所以要做』取代『不做會被淘汰』——恐懼帶來的行動撐不過第三週。",
+      "platforms": ["threads", "longform"],
+      "evidence_level": "moderate",
+      "usage_log": [],
+      "status": "現役",
+      "source": "本人語料"
+    },
+    {
+      "id": "A8",
+      "parent": "v1#/thinking_fingerprints/2",
+      "claim": "標準化的前提是先把例外列出來——沒列例外的 SOP 第一週就會被繞過。",
+      "platforms": ["longform"],
+      "evidence_level": "weak",
+      "usage_log": [],
+      "status": "候選",
+      "source": "校準產生"
+    }
+  ]
+}
