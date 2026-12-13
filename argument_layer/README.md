@@ -92,6 +92,15 @@ python3 pipeline_demo.py --real          # 打真 LLM（需 ANTHROPIC_API_KEY，
 （`thinking_fingerprints` ＋ `soul_layers`，**不含 `stances`**），但真 soul 的指紋條數與字長都比合成的大。
 產線的真實邊際要在 agent-pool 量 `r51-5`。
 
+## 真的寫出來的稿
+
+`stub_write` 只把輸入拼回去（`[稿·stub] 題目=…｜立論=…｜口吻=…`），**看不到文章**。
+`drafts/model-session_2026-12-13.md` 補上這一段：由模型照同一組注入與口吻版型真的寫，含兩組對照——
+**同題目換立論**（內容全換）、**同立論換口吻**（主張不變、結構全變）。
+
+⚠️ 那份**不是任何人的口吻**：口吻只套 `VOICE_TEMPLATES` 的一句版型，真的口吻層（風格側寫）還沒重寫；
+題目也是合成的 AI 導入題，不是醫美題。它證的是「三層可以分開挑」，不是「像本人」。
+
 ## 這個 POC 證到什麼、證不到什麼
 
 | | stub | 要什麼才證得到 |
